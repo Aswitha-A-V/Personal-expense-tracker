@@ -1,0 +1,200 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    overflow-x: hidden;
+    padding: 30px 10px;
+}
+
+.bg-animation {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.bg-animation span {
+    position: absolute;
+    display: block;
+    width: 60px;
+    height: 60px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    animation: float 25s linear infinite;
+    bottom: -100px;
+}
+
+.bg-animation span:nth-child(1) { left: 5%; animation-duration: 20s; width: 80px; height: 80px; }
+.bg-animation span:nth-child(2) { left: 25%; animation-duration: 22s; }
+.bg-animation span:nth-child(3) { left: 50%; animation-duration: 18s; width: 100px; height: 100px; }
+.bg-animation span:nth-child(4) { left: 70%; animation-duration: 28s; }
+.bg-animation span:nth-child(5) { left: 85%; animation-duration: 24s; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-1200px) rotate(360deg); opacity: 0; }
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    background: rgba(20, 20, 30, 0.95);
+    padding: 25px 20px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 1s ease;
+}
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 20px;
+}
+
+.month-filter {
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.month-filter input {
+    padding: 6px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+.summary-box {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.summary-item {
+    background: rgba(255,255,255,0.05);
+    flex: 1 1 30%;
+    margin: 5px;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.summary-item:hover {
+    transform: scale(1.05);
+}
+
+.summary-item h3 {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.summary-item p {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.form-box input,
+.form-box select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4e73df, #1cc88a);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+ul {
+    list-style: none;
+    margin-top: 10px;
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+li {
+    background: rgba(255,255,255,0.05);
+    padding: 10px;
+    margin: 6px 0;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    transition: transform 0.2s;
+}
+
+li:hover { transform: scale(1.02); }
+
+.delete-btn {
+    background: #e74a3b;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+canvas {
+    margin-top: 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 500px) {
+    .summary-box { flex-direction: column; }
+    .summary-item { flex: 1 1 100%; }
+}

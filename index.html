@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💸 Personal Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- 🌌 Floating Animated Elements -->
+    <div class="bg-animation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- 🏠 Main Container -->
+    <div class="container">
+        <h1>💸 Personal Expense Tracker</h1>
+        <p class="subtitle">Track your expenses, filter by month & stay on budget!</p>
+
+        <!-- 🗓 Month Filter -->
+        <div class="month-filter">
+            <label for="monthSelect">Filter by Month:</label>
+            <input type="month" id="monthSelect">
+        </div>
+
+        <!-- 📊 Summary Box -->
+        <div class="summary-box">
+            <div class="summary-item">
+                <h3>Total Spent</h3>
+                <p id="totalAmount">₹0</p>
+            </div>
+            <div class="summary-item">
+                <h3>Number of Expenses</h3>
+                <p id="expenseCount">0</p>
+            </div>
+            <div class="summary-item">
+                <h3>Average Spending</h3>
+                <p id="averageSpent">₹0</p>
+            </div>
+        </div>
+
+        <!-- 📝 Add Expense Form -->
+        <div class="form-box">
+            <input type="text" id="desc" placeholder="Expense Description">
+            <input type="number" id="amount" placeholder="Amount">
+            <input type="month" id="expenseMonth" value="">
+            <select id="category">
+                <option value="Food">🍔 Food</option>
+                <option value="Travel">✈️ Travel</option>
+                <option value="Shopping">🛒 Shopping</option>
+                <option value="Bills">💡 Bills</option>
+                <option value="Other">🔹 Other</option>
+            </select>
+            <button onclick="addExpense()">Add Expense</button>
+        </div>
+
+        <!-- 📜 Expense History -->
+        <h3>Expense History</h3>
+        <ul id="expenseList"></ul>
+
+        <!-- 📊 Category Chart -->
+        <h3>Category Summary</h3>
+        <canvas id="categoryChart" height="200"></canvas>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
